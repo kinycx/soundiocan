@@ -1,6 +1,6 @@
 {
     "name": "soundiocan",
-    "version": "0.1.4",
+    "version": "0.2.0",
     "description": "A reusable Vuetify audio player component",
     "main": "dist/soundiocan.umd.js",
     "module": "dist/soundiocan.es.js",
