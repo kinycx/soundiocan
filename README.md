@@ -18,36 +18,31 @@ npm install vuetify
 
 ## Usage
 
-Import and register the component in your Vue application:
+### Basic Example
 
-```javascript
-import { createApp } from "vue";
-import { createVuetify } from "vuetify";
-import "vuetify/styles";
-import Soundiocan from "soundiocan";
-
-const app = createApp(App);
-const vuetify = createVuetify();
-
-app.use(vuetify);
-app.component("Soundiocan", Soundiocan);
-app.mount("#app");
-```
-
-Then, use the component in your template:
+The `Soundiocan` component can be used in your Vue 3 components. Below is a basic example of how to use it:
 
 ```vue
 <template>
   <Soundiocan
-    :file="'/path/to/audio/file.mp3'"
-    :image="'/path/to/cover/image.jpg'"
-    :title="'Song Title'"
-    :subtitle="'Artist Name'"
-    :autoPlay="true"
-    :slider="true"
-    :color="'blue'"
+    :file="file"
+    color="secondary"
+    ref="player" // Reference to the player
+    elevation="24"
   />
 </template>
+
+<script setup lang="ts">
+import Soundiocan from "soundiocan";
+import { ref } from "vue";
+
+const player = ref(Soundiocan); // Reference to the Soundiocan component
+
+const file = ref("/path/to/audio/file/or/url.mp3");
+
+player.value.play();
+
+</script>
 ```
 
 ## Props
@@ -58,20 +53,32 @@ Then, use the component in your template:
 | `image`           | `String`                      | `null`                   | URL of the cover image for the audio.                                      |
 | `title`           | `String`                      | `"No current playing..."`| Title of the audio track.                                                  |
 | `subtitle`        | `String`                      | `null`                   | Subtitle or artist name for the audio track.                               |
-| `flat`            | `Boolean`                     | `false`                  | Whether the component should have a flat design.                           |
 | `file`            | `String`                      | `null`                   | URL of the audio file to play.                                             |
 | `autoPlay`        | `Boolean`                     | `false`                  | Whether the audio should start playing automatically.                      |
 | `ended`           | `Function` (`(event) => void`)| `() => {}`               | Callback function triggered when the audio ends.                           |
 | `canPlay`         | `Function` (`(event) => void`)| `() => {}`               | Callback function triggered when the audio is ready to play.               |
-| `minimal`         | `Boolean`                     | `false`                  | Whether to show a minimal version of the player.                           |
 | `color`           | `String`                      | `null`                   | Color of the progress bar and controls.                                    |
 | `volumeMuteIcon`  | `String`                      | `"mdi-volume-mute"`      | Icon for the mute button.                                                  |
 | `volumeHighIcon`  | `String`                      | `"mdi-volume-high"`      | Icon for the volume button.                                                |
 | `playIcon`        | `String`                      | `"mdi-play"`             | Icon for the play button.                                                  |
 | `pauseIcon`       | `String`                      | `"mdi-pause"`            | Icon for the pause button.                                                 |
 | `stopIcon`        | `String`                      | `"mdi-stop"`             | Icon for the stop button.                                                  |
-| `refreshIcon`     | `String`                      | `"mdi-refresh"`          | Icon for the refresh button.                                               |
-| `downloadIcon`    | `String`                      | `"mdi-download"`         | Icon for the download button.                                              |
+
+## Methods
+
+| Method Name   | Description                                      |
+|---------------|--------------------------------------------------|
+| `play()`      | Starts or resumes audio playback.                |
+| `pause()`     | Pauses the audio playback.                       |
+| `stop()`      | Stops the audio playback and resets the position.|
+| `setPosition()`| Sets the audio playback position based on the slider.|
+| `fastForward()`| Fast forwards the audio by 10 seconds.          |
+| `rewind()`    | Rewinds the audio by 10 seconds.                 |
+| `switchIsOnRepeat()`| Toggles the repeat mode for the audio.      |
+| `mute()`      | Toggles the mute state of the audio.             |
+| `download()`  | Initiates a download of the audio file.          |
+| `reload()`    | Reloads the audio file.                          |
+
 
 ## Events
 
@@ -85,12 +92,3 @@ Then, use the component in your template:
 | Slot Name   | Description                                      |
 |-------------|--------------------------------------------------|
 | `prepend`   | Slot for adding custom content before the slider.|
-
-## License
-
-This project is licensed under the MIT License.
-```
-
-### Notes:
-- Replace `/path/to/audio/file.mp3` and `/path/to/cover/image.jpg` with actual paths in your usage example.
-- Add more details or examples if needed, depending on your audience.

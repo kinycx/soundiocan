@@ -65,7 +65,6 @@
         <v-col cols="2" v-if="!mobile">
           <v-slider
             :color="color"
-            v-if="!minimal"
             v-model="playerVolume"
             rounded
             thumb-size="10"
@@ -111,19 +110,14 @@ const props = defineProps({
   image: { type: String, default: null },
   title: { type: String, default: "No current playing..." },
   subtitle: { type: String },
-  flat: { type: Boolean, default: false },
   file: { type: String, default: null },
   autoPlay: { type: Boolean, default: false },
   ended: { type: Function as PropType<(payload: Event) => void>, default: () => {} },
   canPlay: { type: Function as PropType<(payload: Event) => void>, default: () => {} },
-  minimal: { type: Boolean, default: false },
   color: { type: String, default: null },
-  downloadable: { type: Boolean, default: false },
   playIcon: { type: String, default: "mdi-play" },
   pauseIcon: { type: String, default: "mdi-pause" },
   stopIcon: { type: String, default: "mdi-stop" },
-  refreshIcon: { type: String, default: "mdi-refresh" },
-  downloadIcon: { type: String, default: "mdi-download" },
   volumeHighIcon: { type: String, default: "mdi-volume-high" },
   volumeMuteIcon: { type: String, default: "mdi-volume-mute" },
 });
