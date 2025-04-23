@@ -1,0 +1,39 @@
+{
+    "name": "soundiocan",
+    "version": "0.1.3",
+    "description": "A reusable Vuetify audio player component",
+    "main": "dist/soundiocan.umd.js",
+    "module": "dist/soundiocan.es.js",
+    "type": "module",
+    "types": "dist/index.d.ts",
+    "files": [
+        "dist",
+        "index.d.ts"
+    ],
+    "scripts": {
+        "build": "vite build && vue-tsc --declaration --emitDeclarationOnly --outDir dist"
+    },
+    "dependencies": {
+        "vue": "^3.5.13",
+        "vuetify": "^3.8.2"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-vue": "^5.2.3",
+        "typescript": "^5.8.3",
+        "vite": "^6.3.2",
+        "vue-tsc": "^2.2.10"
+    },
+    "keywords": [
+        "vuetify",
+        "music-player",
+        "vue3",
+        "nuxt",
+        "soundiocan"
+    ],
+    "author": "Your Name",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://gitlab.com/vuetify-components/soundiocan.git"
+    }
+}
