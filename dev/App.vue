@@ -4,7 +4,9 @@
       <v-container fluid>
         <v-row>
           <v-col cols="12">
-            <h1 class="text-h4 mb-4">Soundiocan Audio Player Demo</h1>
+            <h1 class="text-h4 mb-4">
+              Soundiocan Audio Player Demo
+            </h1>
             
             <v-card class="mb-4">
               <v-card-title>Basic Player</v-card-title>
@@ -19,10 +21,13 @@
               </v-card-text>
             </v-card>
 
-            <v-divider class="my-4"></v-divider>
+            <v-divider class="my-4" />
             
             <v-row>
-              <v-col cols="12" md="6">
+              <v-col
+                cols="12"
+                md="6"
+              >
                 <h3>Sample Audio Files</h3>
                 <p>This demo uses sample audio files from the web. You can replace these URLs with your own audio files.</p>
                 <ul>
@@ -32,7 +37,10 @@
                   <li>Any HTML5 audio compatible format</li>
                 </ul>
               </v-col>
-              <v-col cols="12" md="6">
+              <v-col
+                cols="12"
+                md="6"
+              >
                 <h3>Features</h3>
                 <ul>
                   <li>Play/Pause controls</li>

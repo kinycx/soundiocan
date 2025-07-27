@@ -1,7 +1,7 @@
-import { defineConfig } from "vite";
-import vue from "@vitejs/plugin-vue";
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
 
-export default defineConfig(({ command, mode }) => {
+export default defineConfig(({ command }) => {
   if (command === 'serve' && process.env.NODE_ENV === 'development') {
     // Development configuration
     return {
@@ -9,9 +9,9 @@ export default defineConfig(({ command, mode }) => {
       plugins: [vue()],
       resolve: {
         alias: {
-          '@': '/src'
-        }
-      }
+          '@': '/src',
+        },
+      },
     }
   }
   
@@ -19,20 +19,20 @@ export default defineConfig(({ command, mode }) => {
   return {
     build: {
       lib: {
-        entry: "src/index.ts",
-        name: "Soundiocan",
+        entry: 'src/index.ts',
+        name: 'Soundiocan',
         fileName: (format) => `soundiocan.${format}.js`,
       },
       rollupOptions: {
-        external: ["vue", "vuetify"],
+        external: ['vue', 'vuetify'],
         output: {
           globals: {
-            vue: "Vue",
-            vuetify: "Vuetify",
+            vue: 'Vue',
+            vuetify: 'Vuetify',
           },
         },
       },
     },
     plugins: [vue()],
   }
-});
+})

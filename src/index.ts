@@ -1,3 +1,3 @@
-import Soundiocan from "./Soundiocan.vue";
+import Soundiocan from './Soundiocan.vue'
 
-export default Soundiocan;
+export default Soundiocan
