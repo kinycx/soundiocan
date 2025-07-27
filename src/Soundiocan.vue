@@ -4,7 +4,6 @@
     order="-1"
     :color="backgroundColor"
     elevation="8"
-    class="audio-player-footer"
   >
     <v-sheet
       :color="backgroundColor"
@@ -25,47 +24,62 @@
       <v-row
         align="center"
         justify="space-between"
-        class="player-main-row"
         no-gutters
-      >
-        <!-- Control Buttons Section -->
-        <PlayerControls
-          :playing="playing"
-          :paused="paused"
-          :current-time="currentTime"
-          :duration="duration"
-          :color="color"
-          :play-icon="playIcon"
-          :pause-icon="pauseIcon"
-          @rewind="rewind"
-          @fast-forward="fastForward"
-          @toggle-play="playing ? pause() : play()"
-        />
-
+      >  
+        <v-col
+          cols="6"
+          sm="6"
+          md="3"
+        >
+          <!-- Control Buttons Section -->
+          <PlayerControls
+            :playing="playing"
+            :paused="paused"
+            :current-time="currentTime"
+            :duration="duration"
+            :color="color"
+            :play-icon="playIcon"
+            :pause-icon="pauseIcon"
+            @rewind="rewind"
+            @fast-forward="fastForward"
+            @toggle-play="playing ? pause() : play()"
+          />
+        </v-col>
         <!-- Track Info Section -->
-        <TrackInfo
-          :image="image"
-          :title="title"
-          :subtitle="subtitle"
-          :color="color"
-          :loaded="loaded"
-          :playing="playing"
-          :paused="paused"
-          :show-speed-control="showSpeedControl"
-          :playback-speed="playbackSpeed"
-          @change-speed="changePlaybackSpeed"
-        />
-
-        <!-- Volume Control Section -->
-        <VolumeControl
-          :player-volume="playerVolume"
-          :is-muted="isMuted"
-          :color="color"
-          :volume-high-icon="volumeHighIcon"
-          :volume-mute-icon="volumeMuteIcon"
-          @mute="mute"
-          @update-volume="updateVolume"
-        />
+        <v-col
+          cols="6"
+          sm="6"
+          md="6"
+        >
+          <TrackInfo
+            :image="image"
+            :title="title"
+            :subtitle="subtitle"
+            :color="color"
+            :loaded="loaded"
+            :playing="playing"
+            :paused="paused"
+            :show-speed-control="showSpeedControl"
+            :playback-speed="playbackSpeed"
+            @change-speed="changePlaybackSpeed"
+          />
+        </v-col>
+        <v-col
+          v-if="!mobile"
+          cols="12"
+          md="3"
+        >
+          <!-- Volume Control Section -->
+          <VolumeControl
+            :player-volume="playerVolume"
+            :is-muted="isMuted"
+            :color="color"
+            :volume-high-icon="volumeHighIcon"
+            :volume-mute-icon="volumeMuteIcon"
+            @mute="mute"
+            @update-volume="updateVolume"
+          />
+        </v-col>
       </v-row>
     </v-sheet>
   </v-footer>
@@ -81,10 +95,14 @@
 
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onBeforeUnmount, PropType } from 'vue'
+import { useDisplay } from 'vuetify'
+
 import ProgressBar from './components/ProgressBar.vue'
 import PlayerControls from './components/PlayerControls.vue'
 import TrackInfo from './components/TrackInfo.vue'
 import VolumeControl from './components/VolumeControl.vue'
+
+const { mobile } = useDisplay()
 
 // Props
 const props = defineProps({
@@ -303,20 +321,3 @@ defineExpose({
   changePlaybackSpeed,
 })
 </script>
-
-<style scoped>
-.audio-player-footer {
-  backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.player-main-row {
-  min-height: 80px;
-}
-
-@media (max-width: 600px) {
-  .player-main-row {
-    min-height: auto;
-  }
-}
-</style>

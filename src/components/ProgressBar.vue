@@ -14,7 +14,6 @@
         clickable
         :disabled="!loaded"
         rounded
-        class="progress-bar"
         @click="$emit('setPosition')"
       />
       <v-slider
@@ -27,7 +26,6 @@
         :disabled="!loaded"
         thumb-size="16"
         track-size="6"
-        class="progress-slider"
         @click="$emit('setPosition')"
         @update:model-value="$emit('setPosition')"
       />
@@ -47,15 +45,3 @@ defineEmits<{
   setPosition: []
 }>()
 </script>
-
-<style scoped>
-.progress-bar,
-.progress-slider {
-  transition: all 0.3s ease;
-}
-
-.progress-bar:hover,
-.progress-slider:hover {
-  transform: scaleY(1.2);
-}
-</style>
