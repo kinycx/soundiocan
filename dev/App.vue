@@ -9,14 +9,48 @@
             </h1>
             
             <v-card class="mb-4">
-              <v-card-title>Basic Player</v-card-title>
+              <v-card-title>Enhanced Player - Dark Theme</v-card-title>
               <v-card-text>
                 <Soundiocan
                   :file="audioFile1"
                   :image="albumArt1"
-                  title="Sample Audio Track"
-                  subtitle="Demo Artist"
+                  title="Enhanced Audio Player"
+                  subtitle="Dark Theme Demo with Speed Control"
                   color="primary"
+                  background-color="#1a1a1a"
+                  :show-speed-control="true"
+                />
+              </v-card-text>
+            </v-card>
+
+            <v-card class="mb-4">
+              <v-card-title>Player with Slider - Purple Theme</v-card-title>
+              <v-card-text>
+                <Soundiocan
+                  :file="audioFile2"
+                  :image="albumArt2"
+                  title="Slider Progress Track"
+                  subtitle="Purple Theme with Speed Control"
+                  color="purple"
+                  background-color="#2d1b3d"
+                  :slider="true"
+                  :show-speed-control="true"
+                />
+              </v-card-text>
+            </v-card>
+
+            <v-card class="mb-4">
+              <v-card-title>Green Theme Player</v-card-title>
+              <v-card-text>
+                <Soundiocan
+                  :file="audioFile3"
+                  :image="albumArt3"
+                  title="Nature Sounds Collection"
+                  subtitle="No Speed Control Example"
+                  color="green"
+                  background-color="#1b2f1b"
+                  :auto-play="false"
+                  :show-speed-control="false"
                 />
               </v-card-text>
             </v-card>
@@ -41,15 +75,22 @@
                 cols="12"
                 md="6"
               >
-                <h3>Features</h3>
+                <h3>Enhanced Features</h3>
                 <ul>
-                  <li>Play/Pause controls</li>
-                  <li>Volume control</li>
-                  <li>Progress bar (clickable)</li>
-                  <li>Fast forward/Rewind (10s)</li>
-                  <li>Time display</li>
-                  <li>Album art display</li>
-                  <li>Mobile responsive</li>
+                  <li>🎵 Modern card-based layout</li>
+                  <li>▶️ Enhanced play/pause controls with elevation</li>
+                  <li>🔊 Improved volume control in dedicated card</li>
+                  <li>📊 Clickable progress bar with hover effects</li>
+                  <li>⏩ Fast forward/Rewind (10s jumps)</li>
+                  <li>🕐 Monospace time display with chip styling</li>
+                  <li>🖼️ Album art with placeholder and hover effects</li>
+                  <li>📱 Fully responsive design</li>
+                  <li>🎨 Customizable colors and background</li>
+                  <li>✨ Smooth animations and transitions</li>
+                  <li>🌟 Status indicators for playback state</li>
+                  <li>🎭 Backdrop blur and glass morphism effects</li>
+                  <li>⚡ Playback speed control (0.25x - 2x)</li>
+                  <li>🎛️ Optional speed control toggle</li>
                 </ul>
               </v-col>
             </v-row>

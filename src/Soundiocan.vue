@@ -2,150 +2,70 @@
   <v-footer
     app
     order="-1"
-    color="#212121"
+    :color="backgroundColor"
+    elevation="8"
+    class="audio-player-footer"
   >
     <v-sheet
-      color="#212121"
+      :color="backgroundColor"
       width="100%"
       height="100%"
+      class="pa-2"
     >
-      <v-row cols="12">
-        <v-progress-linear
-          v-if="!slider"
-          v-model="percentage"
-          :color="color"
-          hide-details
-          :height="5"
-          clickable
-          :disabled="!loaded"
-          @click="setPosition()"
-        />
-        <v-slider
-          v-else
-          v-model="percentage"
-          :color="color"
-          hide-details
-          :height="5"
-          clickable
-          :disabled="!loaded"
-          @click="setPosition()"
-          @update:model-value="setPosition()"
-        />
-      </v-row>
+      <!-- Progress Bar Section -->
+      <ProgressBar
+        :slider="slider"
+        :percentage="percentage"
+        :color="color"
+        :loaded="loaded"
+        @set-position="setPosition"
+      />
+
+      <!-- Main Player Section -->
       <v-row
         align="center"
-        justify="center"
+        justify="space-between"
+        class="player-main-row"
+        no-gutters
       >
-        <v-col
-          cols="6"
-          md="3"
-        >
-          <v-row
-            cols="12"
-            justify="start"
-            align="center"
-          >
-            <v-btn
-              icon="mdi-rewind"
-              variant="text"
-              @click="rewind()"
-            />
-            <v-btn
-              size="x-large"
-              icon="mdi-pause"
-              variant="text"
-              @click="playing ? pause() : play()"
-            >
-              <v-icon
-                v-if="!playing || paused"
-                size="x-large"
-              >
-                {{ playIcon }}
-              </v-icon>
-              <v-icon
-                v-else
-                size="x-large"
-              >
-                {{ pauseIcon }}
-              </v-icon>
-            </v-btn>
-            <v-btn
-              icon="mdi-fast-forward"
-              variant="text"
-              @click="fastForward()"
-            />
-          </v-row>
-          <v-row
-            cols="12"
-            justify="start"
-            align="center"
-          >
-            <v-card-subtitle> {{ duration }}/{{ currentTime }} </v-card-subtitle>
-          </v-row>
-        </v-col>
+        <!-- Control Buttons Section -->
+        <PlayerControls
+          :playing="playing"
+          :paused="paused"
+          :current-time="currentTime"
+          :duration="duration"
+          :color="color"
+          :play-icon="playIcon"
+          :pause-icon="pauseIcon"
+          @rewind="rewind"
+          @fast-forward="fastForward"
+          @toggle-play="playing ? pause() : play()"
+        />
 
-        <v-col
-          cols="6"
-          md="5"
-        >
-          <v-row
-            justify="center"
-            align="center"
-          >
-            <v-col cols="3">
-              <v-img
-                aspect-ratio="1/1"
-                :src="image"
-                height="75px"
-              />
-            </v-col>
+        <!-- Track Info Section -->
+        <TrackInfo
+          :image="image"
+          :title="title"
+          :subtitle="subtitle"
+          :color="color"
+          :loaded="loaded"
+          :playing="playing"
+          :paused="paused"
+          :show-speed-control="showSpeedControl"
+          :playback-speed="playbackSpeed"
+          @change-speed="changePlaybackSpeed"
+        />
 
-            <v-col cols="9">
-              <v-card-title>
-                {{ title }}
-              </v-card-title>
-
-              <v-card-subtitle v-if="subtitle">
-                {{ subtitle }}
-              </v-card-subtitle>
-            </v-col>
-          </v-row>
-        </v-col>
-
-        <v-col
-          v-if="!mobile"
-          cols="2"
-        >
-          <v-slider
-            v-model="playerVolume"
-            :color="color"
-            rounded
-            thumb-size="10"
-            hide-details
-            max="1"
-            step="0.01"
-            min="0"
-            density="compact"
-            class="mr-12"
-          >
-            <template #prepend>
-              <v-icon
-                v-if="!isMuted"
-                :color="color"
-                @click="mute()"
-              >
-                {{ volumeHighIcon }}
-              </v-icon>
-              <v-icon
-                v-else
-                :color="color"
-                @click="mute()"
-              >
-                {{ volumeMuteIcon }}
-              </v-icon>
-            </template>
-          </v-slider>
-        </v-col>
+        <!-- Volume Control Section -->
+        <VolumeControl
+          :player-volume="playerVolume"
+          :is-muted="isMuted"
+          :color="color"
+          :volume-high-icon="volumeHighIcon"
+          :volume-mute-icon="volumeMuteIcon"
+          @mute="mute"
+          @update-volume="updateVolume"
+        />
       </v-row>
     </v-sheet>
   </v-footer>
@@ -161,9 +81,10 @@
 
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onBeforeUnmount, PropType } from 'vue'
-import { useDisplay } from 'vuetify'
-
-const { mobile } = useDisplay()
+import ProgressBar from './components/ProgressBar.vue'
+import PlayerControls from './components/PlayerControls.vue'
+import TrackInfo from './components/TrackInfo.vue'
+import VolumeControl from './components/VolumeControl.vue'
 
 // Props
 const props = defineProps({
@@ -176,11 +97,13 @@ const props = defineProps({
   ended: { type: Function as PropType<(payload: Event) => void>, default: () => {} },
   canPlay: { type: Function as PropType<(payload: Event) => void>, default: () => {} },
   color: { type: String, default: null },
+  backgroundColor: { type: String, default: '#212121' },
   playIcon: { type: String, default: 'mdi-play' },
   pauseIcon: { type: String, default: 'mdi-pause' },
   stopIcon: { type: String, default: 'mdi-stop' },
   volumeHighIcon: { type: String, default: 'mdi-volume-high' },
   volumeMuteIcon: { type: String, default: 'mdi-volume-mute' },
+  showSpeedControl: { type: Boolean, default: true },
 })
 
 // Utility function
@@ -198,6 +121,7 @@ const percentage = ref(0)
 const currentTime = ref('00:00:00')
 const totalDuration = ref(0)
 const playerVolume = ref(0.5)
+const playbackSpeed = ref(1.0)
 const audio = ref<HTMLAudioElement | null>(null)
 
 // Computed
@@ -206,6 +130,13 @@ const duration = computed(() => (audio.value ? formatTime(totalDuration.value) :
 // Watchers
 watch(playerVolume, (v) => {
   isMuted.value = v <= 0
+  if (audio.value) audio.value.volume = v
+})
+
+watch(playbackSpeed, (newSpeed) => {
+  if (audio.value) {
+    audio.value.playbackRate = newSpeed
+  }
 })
 
 // Methods
@@ -265,8 +196,20 @@ function mute() {
   if (audio.value) audio.value.muted = isMuted.value
 }
 
+function updateVolume(volume: number) {
+  playerVolume.value = volume
+  if (audio.value) audio.value.volume = volume
+}
+
 function reload() {
   if (audio.value) audio.value.load()
+}
+
+function changePlaybackSpeed(speed: number) {
+  playbackSpeed.value = speed
+  if (audio.value) {
+    audio.value.playbackRate = speed
+  }
 }
 
 function _handleLoaded() {
@@ -326,6 +269,8 @@ function init() {
     audio.value.addEventListener('pause', _handlePlayPause)
     audio.value.addEventListener('play', _handlePlayPause)
     audio.value.addEventListener('ended', _handleEnded)
+    // Set initial playback rate
+    audio.value.playbackRate = playbackSpeed.value
   }
 }
 
@@ -355,5 +300,23 @@ defineExpose({
   reload,
   switchIsOnRepeat,
   setPosition,
+  changePlaybackSpeed,
 })
 </script>
+
+<style scoped>
+.audio-player-footer {
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.player-main-row {
+  min-height: 80px;
+}
+
+@media (max-width: 600px) {
+  .player-main-row {
+    min-height: auto;
+  }
+}
+</style>
