@@ -1,22 +1,38 @@
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 
-export default defineConfig({
-  build: {
-    lib: {
-      entry: "src/index.js", // Use the index.js file as the entry point
-      name: "Soundiocan",
-      fileName: (format) => `soundiocan.${format}.js`,
-    },
-    rollupOptions: {
-      external: ["vue", "vuetify"], // Mark Vue and Vuetify as external
-      output: {
-        globals: {
-          vue: "Vue",
-          vuetify: "Vuetify",
+export default defineConfig(({ command, mode }) => {
+  if (command === 'serve' && process.env.NODE_ENV === 'development') {
+    // Development configuration
+    return {
+      root: 'dev',
+      plugins: [vue()],
+      resolve: {
+        alias: {
+          '@': '/src'
+        }
+      }
+    }
+  }
+  
+  // Build configuration for library
+  return {
+    build: {
+      lib: {
+        entry: "src/index.ts",
+        name: "Soundiocan",
+        fileName: (format) => `soundiocan.${format}.js`,
+      },
+      rollupOptions: {
+        external: ["vue", "vuetify"],
+        output: {
+          globals: {
+            vue: "Vue",
+            vuetify: "Vuetify",
+          },
         },
       },
     },
-  },
-  plugins: [vue()],
+    plugins: [vue()],
+  }
 });

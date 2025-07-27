@@ -11,6 +11,7 @@
         "index.d.ts"
     ],
     "scripts": {
+        "dev": "NODE_ENV=development vite dev --host",
         "build": "vite build && vue-tsc --declaration --emitDeclarationOnly --outDir dist"
     },
     "dependencies": {
