@@ -68,6 +68,7 @@ const speedOptions = computed(() => [
 .speed-control-chip {
   cursor: pointer;
   transition: all 0.2s ease;
+  flex: 0 0 auto;
 }
 
 .speed-control-chip:hover {
@@ -92,11 +93,16 @@ const speedOptions = computed(() => [
 
 @media (max-width: 600px) {
   .speed-control-chip {
-    margin-left: 4px !important;
+    font-size: 0.6rem !important;
+    height: 18px !important;
+    padding: 0 4px !important;
+    min-width: auto !important;
+    flex: 0 0 auto !important;
   }
   
   .speed-control-chip .v-icon {
     font-size: 10px !important;
+    margin-right: 2px !important;
   }
 }
 </style>

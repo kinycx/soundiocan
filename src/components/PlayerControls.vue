@@ -11,35 +11,41 @@
       class="mb-1 controls-row"
       no-gutters
     >
-      <v-btn
-        icon="mdi-rewind"
-        variant="text"
-        size="large"
-        :color="color || 'primary'"
-        class="control-btn"
-        @click="$emit('rewind')"
-      />
-      <v-btn
-        size="x-large"
-        icon="mdi-pause"
-        variant="elevated"
-        :color="color || 'primary'"
-        class="play-pause-btn"
-        elevation="2"
-        @click="$emit('togglePlay')"
-      >
-        <v-icon size="x-large">
-          {{ (!playing || paused) ? playIcon : pauseIcon }}
-        </v-icon>
-      </v-btn>
-      <v-btn
-        icon="mdi-fast-forward"
-        variant="text"
-        size="large"
-        :color="color || 'primary'"
-        class="control-btn"
-        @click="$emit('fastForward')"
-      />
+      <v-col cols="auto">
+        <v-btn
+          icon="mdi-rewind"
+          variant="text"
+          size="large"
+          :color="color || 'primary'"
+          class="control-btn"
+          @click="$emit('rewind')"
+        />
+      </v-col>
+      <v-col cols="auto">
+        <v-btn
+          size="x-large"
+          icon="mdi-pause"
+          variant="elevated"
+          :color="color || 'primary'"
+          class="play-pause-btn"
+          elevation="2"
+          @click="$emit('togglePlay')"
+        >
+          <v-icon size="x-large">
+            {{ (!playing || paused) ? playIcon : pauseIcon }}
+          </v-icon>
+        </v-btn>
+      </v-col>
+      <v-col cols="auto">
+        <v-btn
+          icon="mdi-fast-forward"
+          variant="text"
+          size="large"
+          :color="color || 'primary'"
+          class="control-btn"
+          @click="$emit('fastForward')"
+        />
+      </v-col>
     </v-row>
     <v-row
       justify="center"
@@ -83,6 +89,14 @@ defineEmits<{
   align-items: center;
 }
 
+.controls-row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
 .control-btn {
   transition: all 0.2s ease;
 }
@@ -115,6 +129,12 @@ defineEmits<{
   .controls-row {
     flex-wrap: nowrap !important;
     justify-content: center !important;
+    display: flex !important;
+    flex-direction: row !important;
+  }
+  
+  .controls-row .v-col {
+    flex: 0 0 auto !important;
   }
   
   .control-btn {

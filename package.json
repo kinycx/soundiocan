@@ -1,6 +1,6 @@
 {
     "name": "soundiocan",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "description": "A modern, feature-rich, and fully responsive Vuetify audio player component for Vue 3",
     "main": "dist/soundiocan.umd.js",
     "module": "dist/soundiocan.es.js",

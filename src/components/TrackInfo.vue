@@ -62,21 +62,23 @@
           v-if="loaded"
           class="track-status mt-1"
         >
-          <v-chip
-            size="x-small"
-            variant="outlined"
-            :color="playing ? 'success' : 'default'"
-            class="mr-2"
-          >
-            {{ playing ? 'Playing' : paused ? 'Paused' : 'Ready' }}
-          </v-chip>
-          
-          <SpeedControl
-            :show-speed-control="showSpeedControl"
-            :playback-speed="playbackSpeed"
-            :color="color"
-            @change-speed="$emit('changeSpeed', $event)"
-          />
+          <div class="status-chips-container">
+            <v-chip
+              size="x-small"
+              variant="outlined"
+              :color="playing ? 'success' : 'default'"
+              class="status-chip"
+            >
+              {{ playing ? 'Playing' : paused ? 'Paused' : 'Ready' }}
+            </v-chip>
+            
+            <SpeedControl
+              :show-speed-control="showSpeedControl"
+              :playback-speed="playbackSpeed"
+              :color="color"
+              @change-speed="$emit('changeSpeed', $event)"
+            />
+          </div>
         </div>
       </v-col>
     </v-row>
@@ -136,6 +138,17 @@ const defaultAlbumArt = computed(() => 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD
   opacity: 0.8;
 }
 
+.status-chips-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.status-chip {
+  flex: 0 0 auto;
+}
+
 @media (max-width: 600px) {
   .track-info-section {
     margin-top: 0;
@@ -185,10 +198,23 @@ const defaultAlbumArt = computed(() => 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD
     height: 45px !important;
   }
   
-  .track-status .v-chip {
+  .track-status {
+    margin-top: 4px !important;
+  }
+  
+  .status-chips-container {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    flex-wrap: nowrap !important;
+    overflow: hidden;
+  }
+  
+  .status-chip {
     font-size: 0.6rem !important;
     height: 18px !important;
     padding: 0 4px !important;
+    flex: 0 0 auto !important;
   }
 }
 </style>
